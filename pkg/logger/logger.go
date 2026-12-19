@@ -12,6 +12,16 @@ type Logger struct {
 	logger *zerolog.Logger
 }
 
+type Interface interface {
+	Debug(message any, args ...any)
+	Info(message string, args ...any)
+	Warn(message string, args ...any)
+	Error(message any, args ...any)
+	Fatal(message any, args ...any)
+}
+
+var _ Interface = (*Logger)(nil)
+
 func New(level string) *Logger {
 	var l zerolog.Level
 
@@ -49,12 +59,18 @@ func (l *Logger) Warn(msg string, args ...any) {
 	l.log(zerolog.WarnLevel, msg, args...)
 }
 
-func (l *Logger) Error(msg string, args ...any) {
+func (l *Logger) Error(msg any, args ...any) {
 	l.msg(zerolog.ErrorLevel, msg, args...)
 }
 
-func (l *Logger) Debug(msg string, args ...any) {
+func (l *Logger) Debug(msg any, args ...any) {
 	l.msg(zerolog.DebugLevel, msg, args...)
+}
+
+func (l *Logger) Fatal(message any, args ...any) {
+	l.msg(zerolog.FatalLevel, message, args...)
+
+	os.Exit(1)
 }
 
 func (l *Logger) log(level zerolog.Level, msg string, args ...any) {
@@ -63,12 +79,6 @@ func (l *Logger) log(level zerolog.Level, msg string, args ...any) {
 	} else {
 		l.logger.WithLevel(level).Msgf(msg, args...)
 	}
-}
-
-func (l *Logger) Fatal(message any, args ...any) {
-	l.msg(zerolog.FatalLevel, message, args...)
-
-	os.Exit(1)
 }
 
 func (l *Logger) msg(level zerolog.Level, message any, args ...any) {

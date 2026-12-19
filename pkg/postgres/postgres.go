@@ -69,3 +69,9 @@ func convertIntToInt32(num int) int32 {
 
 	return int32(clamped)
 }
+
+func (p *Postgres) Close() {
+	if p.Pool != nil {
+		p.Pool.Close()
+	}
+}
