@@ -3,6 +3,7 @@ package restapi
 import (
 	"go_project/config"
 	"go_project/internal/controller/restapi/middleware"
+	v1 "go_project/internal/controller/restapi/v1"
 	"go_project/internal/usecase"
 	"go_project/pkg/logger"
 
@@ -27,11 +28,12 @@ func NewRouter(app *gin.Engine, cfg *config.Config, t usecase.User, l logger.Int
 		app.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	}
 
-	apiV1Group := app.Group("/v1"){
-		if cfg.Tracing.Enabled{
+	apiV1Group := app.Group("/v1")
+	{
+		if cfg.Tracing.Enabled {
 			apiV1Group.Use(otelgin.Middleware(cfg.App.Name))
 		}
 
-		v1.
+		v1.NewRouter(apiV1Group, t, l)
 	}
 }

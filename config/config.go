@@ -32,7 +32,7 @@ type (
 
 	pg struct {
 		PoolMax int    `env:"PG_MAX_POOL_MAX" envDefault:"10"`
-		URL     string `env:"PG_URL"`
+		URL     string `env:"PG_URL,required"`
 	}
 
 	swagger struct {

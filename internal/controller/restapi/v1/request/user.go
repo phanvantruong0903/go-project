@@ -1,12 +1,12 @@
 package request
 
 type Register struct {
-	Username string `json:"username" validate:"required,min=3,max=255" example:"johndoe"`
+	Username string `json:"username" validate:"required,username" example:"johndoe"`
 	Email    string `json:"email"    validate:"required,email"         example:"john@example.com"`
-	Password string `json:"password" validate:"required,min=6"         example:"secret123"`
+	Password string `json:"password" validate:"required,strong_password"         example:"secret123"`
 }
 
 type Login struct {
 	Email    string `json:"email"    validate:"required,email" example:"john@example.com"`
-	Password string `json:"password" validate:"required"       example:"secret123"`
+	Password string `json:"password" validate:"required,password"       example:"secret123"`
 }

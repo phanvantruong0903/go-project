@@ -17,6 +17,8 @@ type Repo struct {
 	queries *sqlc.Queries
 }
 
+var _ = (*Repo)(nil)
+
 func New(pg *postgres.Postgres) repo.UserRepo {
 	return newTraced(&Repo{
 		pg:      pg,

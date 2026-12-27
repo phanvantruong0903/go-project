@@ -6,6 +6,6 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func ErrorMessage(ctx *gin.Context, code int, msg string) {
+func errorResponse(ctx *gin.Context, code int, msg string) {
 	ctx.AbortWithStatusJSON(code, response.Error{Error: msg})
 }
